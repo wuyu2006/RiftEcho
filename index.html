@@ -1,0 +1,108 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel=icon href="data:,"><title>裂隙回响 | RIFT ECHO 官方网站</title><style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px;--a:#68ffe6;--line:#293945;background:#080f16;color:#f5fafb;font:16px Arial,"Microsoft YaHei",sans-serif}
+body,h1,h2,h3,p{margin:0}a,button{font:inherit;color:inherit;text-decoration:none;cursor:pointer;background:none;border:0;padding:0}button:hover,a:hover,.on,small{color:var(--a)}header,nav,.brand,.actions,footer,.tabs,.bar{display:flex;align-items:center;gap:24px}header,footer{padding:0 5%;justify-content:space-between}header{position:sticky;top:0;height:72px;z-index:5;background:#070e15f7;border-bottom:1px solid var(--line)}.brand{gap:10px;font:bold italic 22px Arial;letter-spacing:1px}.brand i{width:37px;height:35px;background:var(--a);clip-path:polygon(0 98%,46% 5%,68% 5%,21% 98%,33% 98%,77% 9%,99% 55%,73% 55%,55% 98%,67% 98%,81% 67%,98% 98%)}nav{gap:2.8vw;font-size:15px}nav a{line-height:70px;border-bottom:2px solid transparent}nav a.on{border-color:var(--a)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;background:var(--a);color:#041619;font-weight:bold;min-width:180px;height:56px;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%)}.btn:hover{color:#021516;background:white}.btn b{font-size:23px}header .btn{height:41px;min-width:138px;gap:10px;font-size:15px}
+section{padding:48px 7%;max-width:1800px;margin:auto}canvas,#home:after,.tile:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;pointer-events:none}
+#home{isolation:isolate;max-width:none;position:relative;min-height:clamp(500px,43vw,850px);display:flex;align-items:center;background:#06131e}
+#home canvas{object-position:72% center}
+#home:after{content:"";background:linear-gradient(0deg,#080f16,transparent 22%),linear-gradient(90deg,#04101bf5,#061420ad 37%,transparent 64%)}
+small,.code{font: bold 14px monospace;letter-spacing:2px}.tag{display:flex;gap:12px;align-items:center}.tag:before,h2:before{content:'';background:var(--a);width:34px;height:2px;display:inline-block}
+h1{font-weight:1000;letter-spacing:-.025em;-webkit-text-stroke:.02em;font-size:clamp(76px,8.4vw,166px);transform:skew(-10deg);line-height:1.23;margin:16px 0 0;text-shadow:0 5px 26px #04162166}.eng{font:1000 italic clamp(23px,2.6vw,52px) Arial;letter-spacing:.42em;color:var(--a);padding-left:5px}p{color:#afc1cc;line-height:1.9}#home p{color:#e1edf1;font-size:clamp(16px,1.32vw,23px);letter-spacing:.12em;margin:24px 0 32px}.actions{gap:16px}.ghost{height:56px;display:flex;align-items:center;justify-content:center;gap:12px;border:1px solid #ffffff90;background:#06151e88;min-width:174px;font-weight:bold}.ghost:hover{border-color:var(--a)}
+#menu{display:none}@media(max-width:850px){nav{display:none}nav.open{display:grid;position:absolute;top:61px;left:0;right:0;background:#09151e;padding:16px 6%;gap:0}nav a{line-height:48px}#menu{display:block;font-size:24px}header{height:62px;gap:14px}header .btn{margin-left:auto;min-width:108px}}@media(max-width:660px){section{padding:36px 5%}.brand{font-size:17px;gap:4px}.brand i{width:29px;height:27px}#home{min-height:540px;align-items:end}#home canvas{height:68%;object-position:85% center}#home:after{background:linear-gradient(0deg,#080f16 32%,transparent 65%)}h1{font-size:18vw}.eng{font-size:5.5vw}#home p{font-size:15px;letter-spacing:0;margin:18px 0 24px}.actions{gap:10px}.actions>*{min-width:40vw;height:50px;gap:8px}}@media(max-width:370px){header{gap:8px}.brand{font-size:14px}header .btn{min-width:94px}#home p{font-size:14px}}</style><body><header><a class="brand" href="#home"><i></i>RIFT ECHO</a><nav><a href="#home">首页</a><a href="#mode">游戏模式</a><a href="#hero">角色档案</a><a href="#media">影音中心</a><a href="#guide">作战手册</a></nav><a href="game.html" class="btn">进入游戏 ↗</a><button id="menu" aria-label="菜单">☰</button></header>
+<section id="home"><canvas aria-hidden="true"></canvas><div><small class="tag">战术射击　/　TACTICAL SHOOTER</small><h1>裂隙回响</h1><div class="eng">RIFT ECHO</div><p>穿越裂隙，与小队一起争夺最后的生机。</p><div class="actions"><a class="btn" href="game.html">立即开战 <b>→</b></a><button class="ghost" onclick="film(0)">▷ 观看宣传片</button></div></div></section>
+<dialog><div class="bar"><strong></strong><button aria-label="关闭" onclick="dlg.close()">×</button></div><div id="inside"></div></dialog>
+<script>
+const $=s=>document.querySelector(s),dlg=$('dialog'),nav=$('nav');
+$('#menu').onclick=()=>nav.classList.toggle('open');nav.onclick=()=>nav.classList.remove('open');
+function show(title,html,cinema=false){dlg.className=cinema?'cinema':'';$('.bar strong').textContent=title;$('#inside').innerHTML=html;dlg.showModal()}
+dlg.onclose=()=>$('#inside').replaceChildren();dlg.onclick=e=>{if(e.target===dlg)dlg.close()}
+function film(i){show(i?'摸金撤离':'裂隙回响', '<iframe title="宣传片" allow="autoplay; fullscreen" allowfullscreen src="'+(i?'loot':'main')+'.html"></iframe>',true)}
+</script><script>function sky(c,i){
+let a=c.getContext('2d'),h=c.height=i?330:680,w=c.width=i?660:1600,x=w*(i?.61:.72),y=h*.42,r=h*.28,k=['#48ebff','#69ffda','#ffb755','#bf89ff'][i],s=4+i,R=()=> (s=s*16807%2147483647)/2147483647,F=(l,t,b,z,m)=>{a.fillStyle=m;a.fillRect(l,t,b,z)},O=(X,Y,d,e,k,b=0)=>{a.beginPath();a.ellipse(X,Y,d,e,0,0,7);if(b){a.strokeStyle=k;a.lineWidth=b;a.stroke()}else{a.fillStyle=k;a.fill()}}
+F(0,0,w,h,'#050f19')
+function glow(x,y,d,p){let g=a.createRadialGradient(x,y,0,x,y,d);g.addColorStop(0,p);g.addColorStop(1,p.slice(0,7)+'00');F(x-d,y-d,2*d,2*d,g)}
+glow(x,y,h,k+'80')
+for(let j=650;j--;)F(R()*w,R()*h*.8,R()*2,1,'#bde4ff88')
+if(!i){
+a.save();a.translate(x,y);a.rotate(.32)
+glow(0,0,r*1.6,k)
+O(0,0,r*.86,r,'#061424')
+glow(0,r*.88,r*1.54,k)
+a.shadowColor=k;a.shadowBlur=19
+for(let t of [1,1.07,1.26])O(0,0,r*.86*t,r*t,t==1?'#eaffff':k,t==1?3:1)
+a.shadowBlur=0
+for(let j=250;j--;){
+ a.rotate(.29);let b=r*(1+R()**2*.8)
+ F(0,b,1,R()*42,k+'88')
+ if(j%4==0){a.beginPath();a.moveTo(0,b);a.lineTo(R()*18,b+10);a.lineTo(16,b-R()*37);a.fillStyle=j%3?'#071629':k;a.fill()}
+}
+a.restore()
+glow(x,y,r*.47,k)
+}else{
+glow(x,y,r*2,k)
+if(i==1)O(x,y-36,62,62,'#efffdf')
+if(i==3)for(let t=0;t<4;t++)O(x,y-63+t*12,98-t*16,18,k,3)
+}
+for(let j=0;j<4;j++){
+ for(let z=0;z<w;){
+ let b=R()*h*.064+6,t=h*(.59+j*.091-R()**3*.38*Math.min(1,Math.abs(z-x)/r*.62)),m=['#1640509e','#112b3a','#0b1c2a','#07111c'][j]
+ if(i==1){a.fillStyle=m;a.beginPath();a.moveTo(z-130,h);a.lineTo(z,t);a.lineTo(z+160,h);a.fill();z+=b;continue}
+ F(z,t,b,h,m);F(z,t,b*.36,h,'#02071666');F(z+b*.38,t-24,1,25,m)
+ F(z,t,b,1,k+'99')
+ for(let n=9;n--;)F(z+b*.5,t+5+R()*90,b*.29,1,R()<.28?'#ffc582bb':k+'66')
+ z+=b+R()*5
+ }}
+glow(x,h*.76,r*1.1,k+'aa')
+if(i==1)for(let [l,t,b] of [[195,110,50],[292,76,29],[490,95,33]]){
+a.beginPath();a.arc(l,t,b,3.14,6.29);a.fillStyle='#0b172a';a.fill();a.lineTo(l,t+b);a.closePath();a.strokeStyle=a.fillStyle;a.stroke();F(l-3,t+b,6,13,a.fillStyle)
+}
+if(i==2){
+glow(x,y,r,k)
+a.save();a.translate(x,y);a.transform(1,-.12,0,1,0,0)
+F(-91,-40,182,104,'#17191e');F(-91,-42,182,4,k)
+for(let l of [-82,-66,58,75])F(l,-43,9,109,'#73503b')
+F(-86,-4,173,6,k);F(-22,-17,44,36,'#161a22');F(-11,-6,22,11,'#ffec94');a.restore()
+}
+if(!i||i==3)
+for(let t of [44,13,4,1])F(x-t/2,0,t,h*.82,t==1?'white':k+(t==4?'ba':'21'))
+if(!i){
+for(let z of [-1,1]){
+let l=x+z*r*.81,t=y+z*r*.23
+glow(l,t,68,'#a7ffff')
+F(l-124,t,248,1,'#beffffab');O(l,t,20,2,'white')
+}}
+for(let j=400;j--;){let l=R()*w;F(l,h*(1-R()*.31),R()*16,1,R()<.5?'#f97a':'#050d19')}
+}
+sky(document.querySelector("canvas"),0)</script><style>h2{font-size:clamp(28px,2.55vw,48px);display:flex;align-items:center;gap:16px;margin-bottom:28px;font-style:italic}h2:before{width:6px;height:1em;transform:skew(-13deg);box-shadow:9px 0 #68ffe64d;margin-right:6px}h2 span{font: bold 14px monospace;color:#8195a2;letter-spacing:2px;align-self:end;margin-bottom:5px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.tile{position:relative;overflow:hidden;text-align:left;isolation:isolate;padding:24px;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:1.62;border:1px solid #344751;clip-path:polygon(0 0,100% 0,100% 92%,95% 100%,0 100%)}.tile canvas{transition:.4s}.tile:after{content:"";background:linear-gradient(#02091399,transparent 32%,transparent 50%,#020b14f5)}.tile:hover canvas{transform:scale(1.06)}.tile:hover{border-color:var(--a)}.tile b{font-size:clamp(21px,2vw,38px)}.tile i{float:right;color:var(--a);font-style:normal}.code{font-size:13px;color:white;text-shadow:0 1px 6px black}
+#mode{padding-top:24px}.panel{background:linear-gradient(110deg,#142630,#0d161f 70%);border:1px solid var(--line);padding:clamp(22px,4vw,64px)}.tabs{gap:0;flex-wrap:wrap}.tabs button{padding:16px 28px;background:#101b24;border-bottom:2px solid var(--line)}.tabs .on{background:#193436;border-color:var(--a)}h3{font-size:30px;margin:12px 0}.panel p{max-width:700px}.role{display:flex;align-items:center;justify-content:space-between}.role i{font:90px Arial;text-shadow:0 0 24px currentColor}
+#media .grid{grid-template-columns:1fr 1fr}#media .tile{aspect-ratio:2}.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:1px solid white;background:#04101b88;border-radius:50%;width:60px;height:60px;display:grid;place-items:center;padding-left:4px}
+#keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}kbd{color:var(--a);display:inline-block;min-width:90px;font:bold 16px monospace}details{border-bottom:1px solid var(--line);padding:20px 0}summary{cursor:pointer}details p{margin-top:12px}footer{border-top:1px solid var(--line);padding-block:32px;color:#a1b4c2;font-size:14px}
+dialog{background:#09151e;color:white;padding:0;width:min(650px,94vw);border:1px solid #34535b}dialog::backdrop{background:#02060be8}.bar{justify-content:space-between;padding:10px 18px}.bar button{font-size:26px}.cinema{width:min(96vw,154vh)}iframe{width:100%;aspect-ratio:16/9;display:block;border:0}
+@media(max-width:850px){.grid{gap:10px}.tile{padding:14px;aspect-ratio:1.3}.tabs button{padding:14px 18px}}@media(max-width:660px){.grid,#media .grid{grid-template-columns:1fr;gap:16px}.tile{aspect-ratio:2.1;padding:20px}.tabs button{flex:1;padding:14px 5px}.role i{display:none}footer{flex-wrap:wrap}h2 span{letter-spacing:1px;font-size:12px}.cinema{width:100vw;max-width:100vw}iframe{height:min(62vw,76vh)}}@media(max-width:370px){.tabs button{font-size:15px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile canvas{transition:none}}</style><section id="mode"><h2>游戏模式 <span>GAME MODES</span></h2><div class="grid" id="modes"></div></section>
+<section id="hero"><h2>角色档案 <span>OPERATORS</span></h2><div class="tabs" id="roles"></div><div class="panel role" id="bio"></div></section>
+<section id="media"><h2>影音中心 <span>TRAILERS</span></h2><div class="grid"><button class="tile" onclick="film(0)"><span class="code">03:24</span><span class="play">▶</span><b>裂隙回响 · 主宣传片</b></button><button class="tile" onclick="film(1)"><span class="code">01:30</span><span class="play">▶</span><b>摸金撤离 · 模式宣传片</b></button></div></section>
+<section id="guide"><h2>作战手册 <span>FIELD GUIDE</span></h2><div class="tabs" id="control"><button class="on">默认键位</button><button>触屏操作</button></div><div class="panel" id="keys"></div>
+<details><summary>倒地后，怎么让队友救我？</summary><p>队伍中还有人站立时，你有 26 秒等待救援。队友靠近后长按 E 或救援键 3 秒，受击会中断。可以在小队频道发送「救援」。</p></details>
+<details><summary>摸金撤离的物资保存在哪里？</summary><p>撤离成功后，装备和藏品会存入当前浏览器的本地仓库。请使用同一设备、浏览器和入口继续游戏。清除网站数据可能导致进度丢失。</p></details>
+<details><summary>如何练习枪法和测试改装？</summary><p>在大厅进入改装工坊，选好装备后打开「晶核挑战」，用 60 秒测试当前配置。</p></details>
+<details><summary>如何离线游玩？</summary><p>解压官网整包后打开 index.html 浏览官网，或直接用支持 WebGL 的浏览器打开 game.html。推荐开启硬件加速。</p></details></section>
+<footer><b>RIFT ECHO　/　裂隙回响</b><a href="game.html" download>下载独立游戏 ↓</a><a href="#home">回到顶部 ↑</a></footer>
+<script>function current(){let n=[...document.querySelectorAll('section')].filter(x=>x.getBoundingClientRect().top<150).pop();nav.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.hash==='#'+n?.id))}
+addEventListener('scroll',current);current()
+const modes=[
+['24 人生存战','SURVIVAL','浮光岛 · 赤潮荒境','单人出发，或与 AI 组成双人、四人小队。留在白色安全圈内，成为最后存活的队伍。','首批空投约在开局 18 秒后落地。按 M 查看安全区，按 C 驾驶悬浮板转移。'],
+['摸金撤离','EXTRACTION','潮汐货港 · 赤岩枢纽 · 极昼研究所','六分钟内搜索物资并撤离。地图不会缩圈，战败或放弃将失去未保险的随身物品。','搜完三个未开启的普通区容器，至少能拿到一张门禁卡。留意警报，它会引来附近的机兵。'],
+['5v5 裂隙争夺','CONTROL','星港禁区 · 赤潮峡谷 · 深渊实验室 · 天穹都市 · 失落圣殿','四分钟内率先取得 120 分即可获胜。每次淘汰得 2 分，单方占领圆环每秒得 1 分，双方同时在场则暂停计分。','据点每 28 秒轮换。倒下后 4.5 秒重生，提前向下一个据点转移。']]
+modes.forEach(([name,en,map,rule,tip],i)=>{let b=document.createElement('button');b.className='tile';b.innerHTML='<span class="code">0'+(i+1)+' / '+en+'</span><b>'+name+'<i>↗</i></b>';b.onclick=()=>show(en,'<div class="panel"><small>'+map+'</small><h3>'+name+'</h3><p>'+rule+'</p><br><p>'+tip+'</p><br><a class="btn" href="game.html">进入游戏大厅 ↗</a></div>');$('#modes').append(b)})
+const heroes=[['瞬影','机动','回响折跃','向移动方向折跃，6 秒内再次发动可返回分身位置并恢复 20 点护盾。','#70f8ff','ϟ'],['白露','支援','脉冲治愈','为自己和 22 米内的队友恢复 45 点生命。','#72ffc0','✚'],['崖盾','防护','过载护盾','激活额外的 55 点护盾。抢占据点前开启，为小队争取进场时间。','#ffc465','⬡'],['星瞳','侦察','星轨扫描','扫描附近对手并标记 6 秒。进入建筑前使用，确认敌方位置。','#d5a5ff','◎']]
+heroes.forEach(([name,type,skill,desc,color,path],i)=>{let b=document.createElement('button');b.textContent=name;b.onclick=()=>{$('#roles .on')?.classList.remove('on');b.className='on';$('#bio').innerHTML='<div><small style="color:'+color+'">0'+(i+1)+' / '+type+'</small><h3>'+name+' · '+skill+'</h3><p>按 Q 释放技能。'+desc+'</p></div><i style="color:'+color+'">'+path+'</i>'};$('#roles').append(b);if(!i)b.click()})
+$('#control').querySelectorAll('button').forEach((b,i)=>{b.onclick=()=>{$('#control .on').classList.remove('on');b.className='on';$('#keys').innerHTML=i?'<p>建议横屏。左手控制移动，右手滑动调整视角。点开镜键切换视野，按住橙色键开火。点右下方备用栏切换装备。靠近物资或倒地队友时，点互动键拾取或长按救援。</p>':'WASD 移动,Shift 疾跑,Space 跳跃,C 悬浮板,左键 开火,右键 开镜,R 换弹,1 / 2 切换装备,Q 角色技能,E 互动或长按救援,F 修复,B 摸金背包,M 战术地图,T 小队频道,P 暂停'.split(',').map(x=>'<div><kbd>'+x.slice(0,x.lastIndexOf(' '))+'</kbd>'+x.split(' ').pop()+'</div>').join('')};if(!i)b.click()})
+
+let tiles=document.querySelectorAll('.tile')
+function paint(b){let c=document.createElement('canvas');c.setAttribute('aria-hidden',true);b.prepend(c);sky(c,[1,2,3,0,2][Array.from(tiles).indexOf(b)])}
+if(window.IntersectionObserver){
+ let io=new IntersectionObserver(entries=>{for(let e of entries)if(e.isIntersecting){io.unobserve(e.target);paint(e.target)}},{rootMargin:'160px'})
+ tiles.forEach(t=>io.observe(t))
+}else tiles.forEach(paint)
+</script></body></html>
